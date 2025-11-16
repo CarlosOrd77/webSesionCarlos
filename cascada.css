@@ -1,0 +1,192 @@
+/* RESETEO BÁSICO */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FONDO GENERAL */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #1f2933, #6b46c1, #f6ad55);
+  color: #1a202c;
+}
+
+/* ENCABEZADO */
+.header {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f9fafb;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.header-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* CONTENIDO PRINCIPAL */
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* TARJETA DEL FORMULARIO */
+.container {
+  background: rgba(248, 250, 252, 0.98);
+  padding: 2.5rem 2.2rem;
+  border-radius: 1.4rem;
+  max-width: 430px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  font-size: 1.5rem;
+  color: #1f2933;
+  letter-spacing: 0.03em;
+}
+
+/* FORMULARIO */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+input {
+  margin-top: 0.2rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.7rem;
+  border: 1px solid #cbd5e0;
+  font-size: 0.95rem;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.05s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #805ad5;
+  box-shadow: 0 0 0 3px rgba(128, 90, 213, 0.25);
+  transform: translateY(-1px);
+}
+
+/* CONTENEDOR DE BOTONES */
+.actions {
+  margin-top: 1.2rem;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+}
+
+/* BOTONES GENERALES */
+.btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.08s;
+}
+
+/* BOTÓN INICIAR SESIÓN (IZQUIERDA) */
+.btn-login {
+  background: #2b6cb0;
+  color: #f9fafb;
+  box-shadow: 0 4px 12px rgba(43, 108, 176, 0.4);
+}
+
+.btn-login:hover {
+  background: #2c5282;
+  box-shadow: 0 6px 16px rgba(44, 82, 130, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-login:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 2px 8px rgba(44, 82, 130, 0.45);
+}
+
+/* BOTÓN REGISTRARSE (DERECHA) */
+.btn-register {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f6ad55;
+}
+
+.btn-register:hover {
+  background: #fbd38d;
+  color: #7b341e;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-register:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+/* PIE DE PÁGINA */
+.footer {
+  width: 100%;
+  padding: 1.2rem 1rem;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  text-align: center;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(55, 65, 81, 0.8);
+}
+
+.footer-note {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .container {
+    padding: 2rem 1.4rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

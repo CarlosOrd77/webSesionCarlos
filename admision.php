@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <title>Registro de Usuario</title>
-  <link rel="stylesheet" href="estilos.css" />
+  <link rel="stylesheet" href="cascada.css" />
 </head>
 <body>
   <div class="container">
-    <h1>Registro de Usuario</h1>
+    <h1>Registro </h1>
 
+    
     <form class="form" action="registroUsuario.php" method="post">
       <!-- NOMBRE: solo letras y espacios -->
       <label for="nombre">Nombre completo</label>
@@ -49,7 +50,7 @@
     </form>
 
     <p class="note">
-      Nota: la contraseña se almacena como hash en la base de datos.
+
     </p>
   </div>
 </body>

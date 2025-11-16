@@ -1,98 +1,108 @@
 <?php
-session_start();
-include("mysql_connect.php");
-echo "Conexión OK a la base de datos 'sesion'";
-/**
- * Verificar si el correo ya existe en la tabla usuarios
- */
-function verificarCorreoUnico($correo, $mysqli) {
-    $consulta = "SELECT COUNT(*) AS total FROM usuarios WHERE correo = ?";
-    $declaracion = $mysqli->prepare($consulta);
 
-    if ($declaracion === false) {
-        echo "Error al preparar la consulta: " . $mysqli->error;
-        exit();
-    }
 
-    $declaracion->bind_param("s", $correo);
+//variables de la base de datos
+$host="127.0.0.1";
+$user_DB="root";
+$user_passDB="3@";
+$db_name="usuario";
 
-    if ($declaracion->execute() === false) {
-        echo "Error al ejecutar la consulta: " . $mysqli->error;
-        exit();
-    }
 
-    $resultado = $declaracion->get_result();
-    $fila = $resultado->fetch_assoc();
-    $total = $fila['total'];
 
-    return $total > 0; // true si ya existe
+$mysqli = new mysqli($host, $user_DB, $user_passDB, $db_name);
+
+if ($mysqli->connect_errno) {
+    echo "Error en la base de datos: " . $mysqli->connect_error;
+    exit();
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Nombres de los inputs del formulario
-    $nombre     = $_POST["nombre"] ?? "";
-    $correo     = $_POST["correo"] ?? "";
-    $clave      = $_POST["contrasena"] ?? "";
+// Establecer el charset para evitar problemas con tildes y ñ
+if (!$mysqli->set_charset("utf8mb4")) {
+    echo "Error al configurar el charset: " . $mysqli->error;
+    exit();
+}
 
-    // Validaciones básicas
-    $nombre = trim($nombre);
-    $correo = trim($correo);
+session_start();
+include("mysql_connect.php");
+echo "OK";
 
-    if ($nombre === "" || $correo === "" || $clave === "") {
-        echo "Todos los campos son obligatorios.";
+function verificarCorreoUnico($correo, $mysqli) {
+    $sqlConsulta = "SELECT COUNT(*) AS total FROM usuarios WHERE correo = ?";
+    $stmt = $mysqli->prepare($sqlConsulta);
+
+    if ($stmt === false) {
+        echo "PrepErr: " . $mysqli->error;
         exit();
     }
 
-    // Validando Nombre (solo letras y espacios)
-    if (!preg_match('/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/u', $nombre)) {
-        echo "El nombre solo debe contener letras y espacios.";
+    $stmt->bind_param("s", $correo);
+
+    if ($stmt->execute() === false) {
+        echo "ExecErr: " . $mysqli->error;
         exit();
     }
 
-    // Validar formato de correo
-    if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-        echo "Por favor, ingresa un correo válido.";
-        exit();
-    }
+    $res = $stmt->get_result();
+    $registro = $res->fetch_assoc();
+    $cantidad = $registro['total'];
 
-    // Validar longitud mínima de contraseña
-    if (strlen($clave) < 8) {
-        echo "La contraseña debe tener al menos 8 caracteres.";
-        exit();
-    }
+    return $cantidad > 0;
+}
 
-    // Verificar correo único
-    if (verificarCorreoUnico($correo, $mysqli)) {
-        echo "El correo electrónico ya está registrado. Por favor, utiliza otro.";
-        exit();
-    }
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    echo "No permitido";
+    exit();
+}
 
-    // Hashear contraseña
-    $clave_hash = password_hash($clave, PASSWORD_DEFAULT);
+$nombreInput = $_POST["nombre"] ?? "";
+$correoInput = $_POST["correo"] ?? "";
+$claveInput  = $_POST["contrasena"] ?? "";
 
-    // Insertar en la base de datos
-    $consulta = "INSERT INTO usuarios (nombre, correo, contrasena_hash) VALUES (?, ?, ?)";
-    $declaracion = $mysqli->prepare($consulta);
+$nombreInput = trim($nombreInput);
+$correoInput = trim($correoInput);
 
-    if ($declaracion === false) {
-        echo "Error al preparar la consulta: " . $mysqli->error;
-        exit();
-    }
+if ($nombreInput === "" || $correoInput === "" || $claveInput === "") {
+    echo "Faltan datos";
+    exit();
+}
 
-    $declaracion->bind_param("sss", $nombre, $correo, $clave_hash);
+if (strlen($claveInput) < 8) {
+    echo "Clave corta";
+    exit();
+}
 
-    if ($declaracion->execute() === false) {
-        echo "Error al registrar el usuario: " . $mysqli->error;
-        exit();
-    } else {
-        // (Opcional) Mensaje en sesión para mostrar en la página de login
-        // $_SESSION['mensaje'] = "Usuario creado exitosamente.";
+if (!filter_var($correoInput, FILTER_VALIDATE_EMAIL)) {
+    echo "Correo inválido";
+    exit();
+}
 
-        // Redirigir a la página de inicio de sesión (ajusta el nombre según tu proyecto)
-        header("Location: inicioSesion.php");
-        exit();
-    }
+if (!preg_match('/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/u', $nombreInput)) {
+    echo "Nombre inválido";
+    exit();
+}
+
+if (verificarCorreoUnico($correoInput, $mysqli)) {
+    echo "Correo usado";
+    exit();
+}
+
+$claveEncriptada = password_hash($claveInput, PASSWORD_DEFAULT);
+
+$sqlInsert = "INSERT INTO usuarios (nombre, correo, contrasena_hash) VALUES (?, ?, ?)";
+$stmtInsert = $mysqli->prepare($sqlInsert);
+
+if ($stmtInsert === false) {
+    echo "PrepErr2: " . $mysqli->error;
+    exit();
+}
+
+$stmtInsert->bind_param("sss", $nombreInput, $correoInput, $claveEncriptada);
+
+if ($stmtInsert->execute() === false) {
+    echo "RegErr: " . $mysqli->error;
+    exit();
 } else {
-    echo "Acceso no autorizado.";
+    header("Location: inicioSesion.php");
+    exit();
 }
 ?>

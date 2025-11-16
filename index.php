@@ -2,51 +2,57 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
-<link rel="stylesheet" href="estilos.css">
-
-    <title>Iniciar Sesión</title>
-
+    <title>Acceso </title>
+    <link rel="stylesheet" href="cascada.css" />
 </head>
 <body>
 
     <header class="header">
-        <h2>Página Web Jairo Saritama</h2>
+        <div class="header-content">
+            <h1 class="logo">Portal Carlos Ordoñez</h1>
+            <p class="subtitle">Accede a tu cuenta o crea una nueva en pocos pasos</p>
+        </div>
     </header>
+    <main class="main">
+        <div class="container">
+            <h2 class="title">Inicio de Sesión</h2>
 
-    <div class="container">
-        <h1>Inicio de Sesión</h1>
+            <!-- FORMULARIO DE LOGIN -->
+            <form class="form" action="login.php" method="post">
+                <label for="correo">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="ejemplo@correo.com"
+                    required
+                />
 
-        <!-- FORMULARIO DE LOGIN -->
-        <form class="form" action="login.php" method="post">
-            <label for="correo">Correo electrónico</label>
-            <input
-                type="email"
-                id="correo"
-                name="correo"
-                placeholder="ejemplo@correo.com"
-                required
-            />
+                <label for="contrasena">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    placeholder="Tu contraseña"
+                    required
+                />
 
-            <label for="contrasena">Contraseña</label>
-            <input
-                type="password"
-                id="contrasena"
-                name="contrasena"
-                placeholder="Tu contraseña"
-                required
-            />
+                <div class="actions">
+                    <button type="submit" class="btn btn-login">
+                        Iniciar sesión
+                    </button>
 
-            <button type="submit">Iniciar sesión</button>
-        </form>
 
-        <p class="note">
-            ¿No tienes cuenta?
-            <a href="registro.php">Regístrate aquí</a>
-        </p>
-    </div>
-
+                    <a href="admision.php" class="btn btn-register">
+                        Crear cuenta
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
     <footer class="footer">
-        <p>© 2025 Página Web Jairo Saritama - Todos los derechos reservados</p>
+        <p>© 2025 Portal Académico - Desarrollado por Carlos Ordoñez</p>
+        <p class="footer-note">Proyecto de práctica y aprendizaje en desarrollo web</p>
     </footer>
 
 </body>
